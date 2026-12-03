@@ -23,7 +23,7 @@ func Init(shouldCloneRepos bool) {
 	}
 
 	cwd, err := os.Getwd()
-	errc.HandleDesc(err, "couldn't get current working directory")
+	errc.Handle(err, "couldn't get current working directory")
 
 	var waitGroup sync.WaitGroup
 
