@@ -5,8 +5,8 @@ import (
 
 	"configs-manager/manager"
 
+	"github.com/SergeyDarn/git-repos-manager/env"
 	reposManager "github.com/SergeyDarn/git-repos-manager/manager"
-	reposUtils "github.com/SergeyDarn/git-repos-manager/utils"
 )
 
 // TODO: Update README
@@ -25,7 +25,7 @@ func main() {
 	flag.Parse()
 
 	if *shouldPullRepos {
-		reposUtils.InitEnv()
+		env.Init()
 		reposManager.PullRepos()
 		return
 	}
