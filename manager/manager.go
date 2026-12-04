@@ -63,10 +63,10 @@ func Symlink(src string, dist string) {
 	}
 
 	logc.Errorf(
-		"couldn't create symlink for config %s %s, err: %s",
+		err,
+		"couldn't create symlink for config %s %s",
 		src,
 		dist,
-		err.Error(),
 	)
 }
 
@@ -75,14 +75,14 @@ func linkConfig(config Config, cwd string) {
 	isDistExists := !os.IsNotExist(err)
 
 	if err != nil && isDistExists {
-		logc.Errorf("skipping %s, err: %s", config.Src, err.Error())
+		logc.Errorf(err, "skipping %s", config.Src)
 		return
 	}
 
 	if isDistExists {
 		err = os.RemoveAll(config.Dist)
 		if err != nil {
-			logc.Errorf("error while deleting symlink; dist %s, err: %s", config.Dist, err.Error())
+			logc.Errorf(err, "error while deleting symlink; dist %s", config.Dist)
 			return
 		}
 	}

@@ -4,8 +4,8 @@ go 1.27.4
 
 require (
 	charm.land/log/v2 v2.0.1
-	github.com/SergeyDarn/git-repos-manager v1.26.0
-	github.com/SergeyDarn/go-utils v1.2.2
+	github.com/SergeyDarn/git-repos-manager v1.27.0
+	github.com/SergeyDarn/go-utils v1.3.1
 )
 
 require (
